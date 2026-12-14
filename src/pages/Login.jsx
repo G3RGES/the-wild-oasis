@@ -21,6 +21,9 @@ function Login() {
       <Heading as="h4">Log in to your account </Heading>
       <LoginForm />
       <span>
+        Demo login — email: gerges@example.com · password: 12345678
+      </span>
+      <span>
         Don&apos;t have an account? <Link to="/signup">Sign up</Link>
       </span>
     </LoginLayout>
