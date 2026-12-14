@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 const LoginLayout = styled.main`
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 48rem;
+  grid-template-columns: min(48rem, 92vw);
   align-content: center;
   justify-content: center;
   gap: 3.2rem;
