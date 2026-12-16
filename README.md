@@ -2,8 +2,12 @@
 
 A hotel management dashboard for a boutique cabin hotel — bookings, cabins, guests, check-ins and sales analytics in one internal tool.
 
-**Live demo:** https://the-wild-oasis-blond-eight.vercel.app
-Demo login is shown on the sign-in page — feel free to explore.
+## Live Demos
+
+- **Management dashboard** — the internal app for hotel staff: bookings, cabins, guests and analytics. Demo login is shown on the sign-in page, feel free to explore.
+  https://the-wild-oasis-blond-eight.vercel.app
+- **Guest website** — the public site where visitors browse cabins and make reservations.
+  https://the-wild-oasis-website-chi-lovat.vercel.app
 
 ## Features
 - Dashboard with recent bookings, sales charts and stay-duration stats
