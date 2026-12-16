@@ -1,4 +1,32 @@
 import supabase, { supabaseUrl } from "./supabase";
+import cabin001 from "../data/cabins/cabin-001.jpg";
+import cabin002 from "../data/cabins/cabin-002.jpg";
+import cabin003 from "../data/cabins/cabin-003.jpg";
+import cabin004 from "../data/cabins/cabin-004.jpg";
+import cabin005 from "../data/cabins/cabin-005.jpg";
+import cabin006 from "../data/cabins/cabin-006.jpg";
+import cabin007 from "../data/cabins/cabin-007.jpg";
+import cabin008 from "../data/cabins/cabin-008.jpg";
+
+// Serve the seeded cabin photos from the app bundle instead of Supabase
+// Storage, whose free-tier egress limit (429) breaks the images.
+const localCabinImages = {
+  "cabin-001.jpg": cabin001,
+  "cabin-002.jpg": cabin002,
+  "cabin-003.jpg": cabin003,
+  "cabin-004.jpg": cabin004,
+  "cabin-005.jpg": cabin005,
+  "cabin-006.jpg": cabin006,
+  "cabin-007.jpg": cabin007,
+  "cabin-008.jpg": cabin008,
+};
+
+function withLocalImage(cabin) {
+  const fileName = cabin.image?.split("/").pop();
+  return localCabinImages[fileName]
+    ? { ...cabin, image: localCabinImages[fileName] }
+    : cabin;
+}
 
 export async function getCabins() {
   const { data, error } = await supabase.from("cabins").select("*");
@@ -8,7 +36,7 @@ export async function getCabins() {
     throw new Error("Cabins could not be retrieved");
   }
 
-  return data;
+  return data.map(withLocalImage);
 }
 
 export async function deleteCabin(id) {
