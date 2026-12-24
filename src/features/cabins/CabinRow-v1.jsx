@@ -99,7 +99,9 @@ function CabinRow({ cabin }) {
           </Modal.Open>
 
           <Modal.Window name="update">
-            <CreateCabinForm cabinToEdit={cabin} />
+            {({ onCloseModal }) => (
+              <CreateCabinForm cabinToEdit={cabin} onCloseModal={onCloseModal} />
+            )}
           </Modal.Window>
 
           <Modal.Open opens="delete">
@@ -109,11 +111,14 @@ function CabinRow({ cabin }) {
           </Modal.Open>
 
           <Modal.Window name="delete">
-            <ConfirmDelete
+            {({ onCloseModal }) => (
+<ConfirmDelete
               resourceName="cabins"
+                onCloseModal={onCloseModal}
               disabled={isDeleting}
               onConfirm={() => deleteCabin(cabinId)}
             />
+            )}
           </Modal.Window>
         </Modal>
       </div>

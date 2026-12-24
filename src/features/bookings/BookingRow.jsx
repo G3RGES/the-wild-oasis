@@ -136,11 +136,14 @@ function BookingRow({
         </Menus.Menu>
 
         <Modal.Window name="delete" id={bookingId}>
-          <ConfirmDelete
+          {({ onCloseModal }) => (
+<ConfirmDelete
             resourceName="booking"
+                onCloseModal={onCloseModal}
             onConfirm={() => deleteBooking(bookingId)}
             disabled={isDeleting}
           />
+              )}
         </Modal.Window>
       </Modal>
     </Table.Row>

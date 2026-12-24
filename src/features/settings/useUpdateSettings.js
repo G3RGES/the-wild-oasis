@@ -6,7 +6,7 @@ import { updateSetting } from "../../services/apiSettings";
 export function useUpdateSettings() {
   const queryClient = useQueryClient();
 
-  const { mutate: editSettings, isLoading: isUpdating } = useMutation({
+  const { mutate: editSettings, isPending: isUpdating } = useMutation({
     mutationFn: updateSetting,
 
     onSuccess: () => {

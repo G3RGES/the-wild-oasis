@@ -10,7 +10,7 @@ import ButtonText from "../../ui/ButtonText";
 import { useMoveBack } from "../../hooks/useMoveBack";
 import { useBooking } from "../bookings/useBooking";
 import Spinner from "../../ui/Spinner";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Checkbox from "./../../ui/Checkbox";
 import { formatCurrency } from "../../utils/helpers";
 import { useCheckin } from "./useCheckin";
@@ -30,7 +30,13 @@ function CheckinBooking() {
   const { booking, isLoading } = useBooking();
   const { settings, isLoading: isLoadingSettings } = useSettings();
 
-  useEffect(() => setConfirmPayed(booking?.isPaid || false), [booking.isPaid]);
+  // Sync checkbox when a (different) booking loads — adjust during render
+  // instead of an effect (React docs pattern).
+  const [syncedBookingId, setSyncedBookingId] = useState(null);
+  if (booking && booking.id !== syncedBookingId) {
+    setSyncedBookingId(booking.id);
+    setConfirmPayed(booking.isPaid || false);
+  }
 
   const moveBack = useMoveBack();
   const { checkin, isCheckingIn } = useCheckin();

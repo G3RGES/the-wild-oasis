@@ -1,5 +1,5 @@
  
-import { cloneElement, createContext, useContext, useState } from "react";
+import { createContext, use, useState } from "react";
 import { createPortal } from "react-dom";
 import { HiXMark } from "react-icons/hi2";
 import styled from "styled-components";
@@ -63,20 +63,27 @@ function Modal({ children }) {
   const open = setOpenName;
 
   return (
-    <ModalContext.Provider value={{ openName, close, open }}>
+    <ModalContext value={{ openName, close, open }}>
       {children}
-    </ModalContext.Provider>
+    </ModalContext>
   );
 }
 
 function Open({ children, opens: opensWindowName }) {
-  const { open } = useContext(ModalContext);
+  const { open } = use(ModalContext);
 
-  return cloneElement(children, { onClick: () => open(opensWindowName) });
+  return (
+    <span
+      style={{ display: "contents" }}
+      onClick={() => open(opensWindowName)}
+    >
+      {children}
+    </span>
+  );
 }
 
 function Window({ children, name }) {
-  const { openName, close } = useContext(ModalContext);
+  const { openName, close } = use(ModalContext);
   const ref = useOutSideClick(close);
 
   if (name !== openName) return null;
@@ -87,7 +94,7 @@ function Window({ children, name }) {
         <Button onClick={close}>
           <HiXMark />
         </Button>
-        <div>{cloneElement(children, { onCloseModal: close })}</div>
+        <div>{typeof children === "function" ? children({ onCloseModal: close }) : children}</div>
       </StyledModal>
     </Overlay>,
     document.body,

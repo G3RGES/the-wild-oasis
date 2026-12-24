@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
  
-import { createContext, useContext, useEffect } from "react";
+import { createContext, use, useEffect } from "react";
 import { useLocalStorageState } from "./../hooks/useLocalStorageState";
 
 const DarkModeContext = createContext();
@@ -29,14 +29,14 @@ function DarkModeProvider({ children }) {
   }
 
   return (
-    <DarkModeContext.Provider value={{ isDarkMode, toggleDarkMode }}>
+    <DarkModeContext value={{ isDarkMode, toggleDarkMode }}>
       {children}
-    </DarkModeContext.Provider>
+    </DarkModeContext>
   );
 }
 
 function useDarkMode() {
-  const context = useContext(DarkModeContext);
+  const context = use(DarkModeContext);
 
   if (context === undefined) {
     throw new Error("useDarkMode must be used within a DarkModeToggle");

@@ -64,13 +64,16 @@ function BookingDetail() {
           </Modal.Open>
 
           <Modal.Window name="delete" id={bookingId}>
-            <ConfirmDelete
+            {({ onCloseModal }) => (
+<ConfirmDelete
               resourceName="booking"
+                onCloseModal={onCloseModal}
               onConfirm={() =>
                 deleteBooking(bookingId, { onSettled: () => moveBack() })
               }
               disabled={isDeleting}
             />
+              )}
           </Modal.Window>
         </Modal>
 

@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export function useCheckout() {
   const queryClient = useQueryClient();
 
-  const { mutate: checkout, isLoading: isCheckingOut } = useMutation({
+  const { mutate: checkout, isPending: isCheckingOut } = useMutation({
     mutationFn: (bookingId) =>
       updateBooking(bookingId, {
         status: "checked-out",
@@ -13,7 +13,7 @@ export function useCheckout() {
 
     onSuccess: (data) => {
       toast.success(`Booking #${data.id} checked out successfully`);
-      queryClient.invalidateQueries({ active: true });
+      queryClient.invalidateQueries({ type: "active" });
     },
 
     onError: () => {

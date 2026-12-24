@@ -1,5 +1,5 @@
  
-import { createContext, useContext, useState } from "react";
+import { createContext, use, useState } from "react";
 import { createPortal } from "react-dom";
 import { HiEllipsisVertical } from "react-icons/hi2";
 import styled from "styled-components";
@@ -76,16 +76,16 @@ function Menus({ children }) {
   const open = setOpenId;
 
   return (
-    <MenusContext.Provider
+    <MenusContext
       value={{ openId, open, close, position, setPosition }}
     >
       {children}
-    </MenusContext.Provider>
+    </MenusContext>
   );
 }
 
 function Toggle({ id }) {
-  const { openId, open, close, setPosition } = useContext(MenusContext);
+  const { openId, open, close, setPosition } = use(MenusContext);
 
   function handleClick(e) {
     e.stopPropagation();
@@ -106,7 +106,7 @@ function Toggle({ id }) {
   );
 }
 function List({ id, children }) {
-  const { openId, position, close } = useContext(MenusContext);
+  const { openId, position, close } = use(MenusContext);
 
   const ref = useOutSideClick(close, false);
 
@@ -120,7 +120,7 @@ function List({ id, children }) {
   );
 }
 function Button({ children, icon, onClick }) {
-  const { close } = useContext(MenusContext);
+  const { close } = use(MenusContext);
 
   function handleClick() {
     onClick?.();

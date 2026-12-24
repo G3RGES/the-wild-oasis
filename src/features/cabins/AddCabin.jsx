@@ -11,7 +11,9 @@ function AddCabin() {
           <Button>Add new cabin</Button>
         </Modal.Open>
         <Modal.Window name="cabin-form">
-          <CreateCabinForm />
+          {({ onCloseModal }) => (
+            <CreateCabinForm onCloseModal={onCloseModal} />
+          )}
         </Modal.Window>
       </Modal>
     </div>

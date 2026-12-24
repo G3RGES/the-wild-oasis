@@ -6,7 +6,7 @@ export function useLogout() {
   const navigate = useNavigate();
   const queryClitent = useQueryClient();
 
-  const { mutate: logout, isLoading } = useMutation({
+  const { mutate: logout, isPending: isLoading } = useMutation({
     mutationFn: logoutApi,
     onSuccess: () => {
       //* REMOVE ALL QUERIES FROM CACHE

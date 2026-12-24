@@ -1,5 +1,5 @@
  
-import { createContext, useContext } from "react";
+import { createContext, use } from "react";
 import styled from "styled-components";
 
 const StyledTable = styled.div`
@@ -65,14 +65,14 @@ const TableContext = createContext();
 
 function Table({ columns, children }) {
   return (
-    <TableContext.Provider value={{ columns }}>
+    <TableContext value={{ columns }}>
       <StyledTable role="table">{children}</StyledTable>
-    </TableContext.Provider>
+    </TableContext>
   );
 }
 
 function Header({ children }) {
-  const { columns } = useContext(TableContext);
+  const { columns } = use(TableContext);
 
   return (
     <StyledHeader role="row" $columns={columns} as="header">
@@ -82,7 +82,7 @@ function Header({ children }) {
 }
 
 function Row({ children }) {
-  const { columns } = useContext(TableContext);
+  const { columns } = use(TableContext);
 
   return (
     <StyledRow role="row" $columns={columns}>
