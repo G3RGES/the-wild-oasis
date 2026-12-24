@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 
 import Input from "../../ui/Input";
 import Form from "../../ui/Form";

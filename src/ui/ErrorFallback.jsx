@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import styled from "styled-components";
 import Heading from "./Heading";
 import GlobalStyles from "../styles/GlobalStyles";

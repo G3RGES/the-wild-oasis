@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import styled from "styled-components";
 import Tag from "./../../ui/Tag";
 import { Flag } from "./../../ui/Flag";

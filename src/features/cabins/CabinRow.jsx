@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import { useDeleteCabin } from "./useDeleteCabin";
 
 import CreateCabinForm from "./CreateCabinForm";
